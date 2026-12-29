@@ -1,45 +1,73 @@
 <!doctype html>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">
 <title>X105 Admin</title>
 <style>
-body{margin:0;min-height:100vh;color:#eef2fa;font:16px/1.45 system-ui,sans-serif;background:radial-gradient(circle at 0 10%,#2fbfce55,transparent 40%),radial-gradient(circle at 100% 30%,#8b3fd166,transparent 45%),#081428 fixed}
-main{max-width:44rem;margin:auto;padding:1rem}h1{text-align:center;font-size:1.3rem;letter-spacing:.08em;margin:1rem 0}[hidden]{display:none!important}
-input,select,textarea,button{width:100%;box-sizing:border-box;font:inherit;padding:.8rem;margin:.3rem 0;border-radius:14px;border:1px solid #ffffff30;background:#ffffff12;color:inherit}
-option{color:#000}button{background:linear-gradient(135deg,#176a92,#0f8a94);font-weight:700}
-#login,#view>form,dl{background:#ffffff14;border:1px solid #ffffff30;border-radius:22px;padding:1.1rem;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-#login{margin-top:3rem}
-#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:.6rem}#stats div{text-align:center;padding:.8rem .2rem;border-radius:18px;background:#ffffff14;border:1px solid #ffffff30;font-size:.8rem}#stats b{display:block;font-size:1.7rem;color:#7ce7f0}
-.card{display:flex;align-items:center;gap:.8rem;text-align:left;background:#ffffff14}
-.av{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#2fbfce;color:#081428}
-.who{flex:1;min-width:0;overflow-wrap:anywhere}.who small{display:block;font-weight:400;opacity:.7}.pill{font-size:.72rem;padding:.2rem .6rem;border-radius:99px;background:#ffffff26}
-img{display:block;width:9rem;height:11rem;object-fit:cover;margin:0 auto;border-radius:22px;border:3px solid #2fbfce}#view h2{text-align:center}
-dt{font-size:.82rem;color:#7ce7f0;margin-top:1rem}dt:first-child{margin:0}dd{margin:.2rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
-label{display:block;font-size:.9rem}
+:root{--n:#0b1a33;--t:#0f7f8f;--line:#e3e8f0;--mut:#64748b}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f4f6fa;color:var(--n);font:15px/1.45 system-ui,sans-serif}
+input,select,textarea,button{font:inherit;color:inherit;width:100%;padding:.75rem;border:1px solid var(--line);border-radius:10px;background:#fff}
+button{cursor:pointer;font-weight:600}.pri{background:var(--t);border-color:var(--t);color:#fff}
+#login{max-width:22rem;margin:18vh auto;padding:1.5rem;background:#fff;border-radius:16px;box-shadow:0 12px 40px #0b1a3318;display:grid;gap:.8rem}
+#msg{position:fixed;top:4.2rem;left:50%;transform:translateX(-50%);background:var(--n);color:#fff;padding:.4rem 1rem;border-radius:99px;z-index:5;margin:0}#msg:empty{display:none}
+header{position:sticky;top:0;z-index:3;display:flex;gap:.5rem;align-items:center;padding:.7rem 1rem;background:var(--n);color:#fff}
+header b{flex:1;letter-spacing:.05em}header button{width:auto;padding:.4rem .7rem;background:none;border-color:#ffffff40;font-size:.85rem}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:3;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;border-radius:0;color:var(--mut)}nav button.on{color:var(--t);box-shadow:inset 0 3px var(--t)}
+main{max-width:64rem;margin:auto;padding:1rem 1rem 6rem}h2{font-size:1.3rem;margin:.3rem 0 1rem}h3{font-size:.95rem;margin:0 0 .8rem}
+.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));align-items:start;margin-bottom:.8rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.8rem;margin-bottom:.8rem}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem;min-width:0}.stats b{display:block;font-size:1.9rem}.stats span{color:var(--mut);font-size:.85rem}
+.bar{margin-bottom:.6rem;font-size:.85rem}.bar i{display:block;height:7px;border-radius:9px;background:var(--t)}
+.row{display:flex;gap:.75rem;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.7rem 0}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:#d8eef1 center/cover;display:grid;place-items:center;color:var(--t)}
+.who{flex:1;min-width:0;overflow-wrap:anywhere}.who small{display:block;color:var(--mut);font-weight:400}
+.pill{font-size:.72rem;padding:.2rem .6rem;border-radius:99px;background:#fff3d6;color:#8a5a00;white-space:nowrap}
+.pill.a{background:#dcf5e4;color:#166534}.pill.d{background:#fde2e2;color:#991b1b}
+.tools{display:grid;grid-template-columns:1fr auto;gap:.5rem;margin-bottom:.8rem}.tools select,.tools button{width:auto}.tools input{grid-column:1/-1}
+.hero{text-align:center}.hero .av{width:120px;height:120px;margin:0 auto .6rem;font-size:2.5rem}
+.act{display:flex;gap:.5rem;justify-content:center;margin-top:.8rem}.act a{padding:.55rem 1rem;border-radius:10px;background:var(--t);color:#fff;text-decoration:none;font-weight:600}
+dt{color:var(--mut);font-size:.8rem;margin-top:.8rem}dd{margin:.1rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+label{display:block;font-size:.85rem;margin-bottom:.7rem}.danger{color:#b91c1c;margin-top:.8rem}
 </style>
-<main><h1>PROJECT X 105 Admin</h1>
-<form id="login"><input id="pw" type="password" placeholder="Admin password" required><button>Log in</button></form>
-<p id="msg"></p>
-<div id="home" hidden><input id="search" placeholder="Search name, school, skill"><button id="csv">Download CSV</button><div id="stats"></div><p id="count"></p><div id="list"></div></div>
-<div id="view" hidden></div></main>
+<p id="msg" aria-live="polite"></p>
+<form id="login"><h2>Project X 105 Admin</h2><input id="pw" type="password" placeholder="Admin password" required><button class="pri">Log in</button></form>
+<div id="app" hidden><header><b>PROJECT X 105</b><button id="refresh">Refresh</button><button id="out">Log out</button></header>
+<main><section id="dash"></section>
+<section id="people" hidden><h2>Members</h2><div class="tools"><input id="search" placeholder="Search name, school, skill"><select id="filter"><option value="">All statuses</option><option>Pending</option><option>Active member</option><option>Further review</option><option>Declined / withdrawn</option></select><button id="csv">Export CSV</button></div><div class="box" id="list"></div></section>
+<section id="view" hidden></section></main>
+<nav><button id="tabDash">Dashboard</button><button id="tabPeople">Members</button></nav></div>
 <script>
-let all=[],pass="";
+let all=[],pass="";const photos={};
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
-const name=m=>m.answers["1. Full name"]||"Member "+m.id;
-async function api(q="",body){const r=await fetch("/api/admin"+q,{method:body?"POST":"GET",headers:{"x-admin-password":pass,"content-type":"application/json"},body:body&&JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error);return d}
+const ans=(m,n)=>Object.entries(m.answers).find(([k])=>k.startsWith(n+". "))?.[1]||"";
+const name=m=>ans(m,1)||"Member "+m.id,st=m=>m.review["Final status"]||"Pending";
+const pill=m=>el("span",{className:"pill"+(st(m)==="Active member"?" a":st(m).startsWith("Declined")?" d":"")},st(m));
+async function api(q="",method="GET",body){const r=await fetch("/api/admin"+q,{method,headers:{"x-admin-password":pass,"content-type":"application/json"},body:body&&JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error);return d}
 const run=fn=>async e=>{e?.preventDefault?.();msg.textContent="Loading…";try{await fn();msg.textContent=""}catch(x){msg.textContent=x.message}};
-function draw(){const s=search.value.toLowerCase(),m=all.filter(x=>JSON.stringify(x).toLowerCase().includes(s));count.textContent=m.length+" member(s)";
-const st=x=>x.review["Final status"]||"Pending";
-stats.replaceChildren(...[["Total",all.length],["Active",all.filter(x=>st(x)==="Active member").length],["Pending",all.filter(x=>st(x)==="Pending").length]].map(([k,v])=>el("div",{},el("b",{},String(v)),k)));
-list.replaceChildren(...m.map(x=>el("button",{className:"card",onclick:run(()=>open_(x.id))},el("span",{className:"av"},name(x).trim().charAt(0).toUpperCase()),el("span",{className:"who"},name(x),el("small",{},x.answers["6. Department / course"]||"")),el("span",{className:"pill"},st(x)))))}
-async function load(){all=await api();login.hidden=view.hidden=true;home.hidden=false;draw()}
-async function open_(id){const m=await api("?id="+id),dl=el("dl");for(const[k,v]of Object.entries(m.answers))dl.append(el("dt",{},k),el("dd",{},v));
-const f=el("form");const fields={"Proposed team / department":0,"Practical task assigned":0,"Submission deadline":"date","Link / location of submitted work":0,"Reviewer’s comments":0,"Placement decision":["Pending","Approved","Further assessment","Not placed at this time"],"Final status":["Pending","Active member","Further review","Declined / withdrawn"]};
-for(const[k,t]of Object.entries(fields)){const i=Array.isArray(t)?el("select",{},...t.map(o=>el("option",{},o))):el("input",{type:t||"text"});i.name=k;if(m.review[k])i.value=m.review[k];f.append(el("label",{},k,i))}
-f.append(el("button",{},"Save review"));f.onsubmit=run(async()=>{await api("",{id,review:Object.fromEntries(new FormData(f))});await load()});
-view.replaceChildren(el("button",{onclick:run(load)},"← Back"),el("h2",{},name(m)),el("img",{src:m.photo,alt:"Member photo"}),dl,el("h3",{},"Coordinator review"),f);home.hidden=true;view.hidden=false;scrollTo(0,0)}
-login.onsubmit=run(async()=>{pass=pw.value;await load()});search.oninput=draw;
+const full=async id=>photos[id]||=(await api("?id="+id)).photo;
+const see=new IntersectionObserver(es=>es.forEach(async x=>{if(!x.isIntersecting)return;const a=x.target;see.unobserve(a);try{a.style.backgroundImage=`url(${await full(a.dataset.id)})`;a.textContent=""}catch{}}));
+const avatar=m=>{const a=el("span",{className:"av"},name(m).charAt(0).toUpperCase());a.dataset.id=m.id;see.observe(a);return a};
+const row=m=>el("button",{className:"row card",onclick:run(()=>profile(m))},avatar(m),el("span",{className:"who"},name(m),el("small",{},[ans(m,6),ans(m,4)].filter(Boolean).join(" · "))),pill(m));
+function page(p){for(const s of[dash,people,view])s.hidden=s!==p;tabDash.className=p===dash?"on":"";tabPeople.className=p===dash?"":"on";scrollTo(0,0)}
+function chart(title,values){const c={};values.forEach(v=>v&&(c[v]=(c[v]||0)+1));const top=Object.entries(c).sort((a,b)=>b[1]-a[1]),max=top[0]?.[1];
+return el("div",{className:"box"},el("h3",{},title),...(top.length?top.map(([k,n])=>el("div",{className:"bar"},`${k} (${n})`,el("i",{style:`width:${n/max*100}%`}))):["No data yet"]))}
+function draw(){const s=search.value.toLowerCase(),m=all.filter(x=>(!filter.value||st(x)===filter.value)&&JSON.stringify(x.answers).toLowerCase().includes(s));
+list.replaceChildren(...(m.length?m.map(row):["No members found"]))}
+function overview(){const week=Date.now()-6048e5;
+dash.replaceChildren(el("h2",{},"Dashboard"),el("div",{className:"stats"},...[["Total members",all.length],["New this week",all.filter(m=>new Date(m.created)>week).length],["Active",all.filter(m=>st(m)==="Active member").length],["Awaiting review",all.filter(m=>st(m)==="Pending").length]].map(([k,n])=>el("div",{className:"box"},el("b",{},String(n)),el("span",{},k)))),
+el("div",{className:"grid"},chart("Team interest",all.flatMap(m=>ans(m,16).split(/, (?=[A-Z])/))),chart("Experience level",all.map(m=>ans(m,12))),el("div",{className:"box"},el("h3",{},"Recent submissions"),...(all.length?all.slice(0,5).map(row):["No submissions yet"]))))}
+async function load(){all=await api();sessionStorage.x105=pass;login.hidden=true;app.hidden=false;overview();draw()}
+async function profile(m){const src=await full(m.id),wa=ans(m,3).replace(/\D/g,"").replace(/^0/,"234"),av=avatar(m);see.unobserve(av);av.textContent="";av.style.backgroundImage=`url(${src})`;
+const groups=[["Personal",1,9],["Skills and experience",10,15],["Team interest",16,19],["Devices and availability",20,25],["Teamwork",26,31]].map(([t,a,b])=>{const items=Object.entries(m.answers).filter(([k])=>parseInt(k)>=a&&parseInt(k)<=b);return el("div",{className:"box"},el("h3",{},t),el("dl",{},...items.flatMap(([k,v])=>[el("dt",{},k.replace(/^\d+\. /,"")),el("dd",{},v)])))});
+const f=el("form",{className:"box"},el("h3",{},"Coordinator review"));
+for(const[k,t]of Object.entries({"Final status":["Pending","Active member","Further review","Declined / withdrawn"],"Placement decision":["Pending","Approved","Further assessment","Not placed at this time"],"Proposed team / department":"text","Practical task assigned":"text","Submission deadline":"date","Link / location of submitted work":"text","Reviewer’s comments":"text"})){const i=Array.isArray(t)?el("select",{},...t.map(o=>el("option",{},o))):el("input",{type:t});i.name=k;if(m.review[k])i.value=m.review[k];f.append(el("label",{},k,i))}
+f.append(el("button",{className:"pri"},"Save review"));f.onsubmit=run(async()=>{await api("","POST",{id:m.id,review:Object.fromEntries(new FormData(f))});await load();page(people)});
+const del=el("button",{className:"danger"},"Delete member");del.onclick=run(async()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent="Tap again to delete permanently";return}await api("?id="+m.id,"DELETE");await load();page(people)});
+view.replaceChildren(el("div",{className:"box hero"},av,el("h2",{},name(m)),pill(m),el("div",{className:"act"},el("a",{href:"https://wa.me/"+wa,target:"_blank",rel:"noopener"},"WhatsApp"),el("a",{href:"tel:"+ans(m,3)},"Call"))),el("p"),el("div",{className:"grid"},f,...groups),del);page(view)}
+login.onsubmit=run(async()=>{pass=pw.value;await load();page(dash)});search.oninput=filter.onchange=draw;
+tabDash.onclick=()=>page(dash);tabPeople.onclick=()=>page(people);refresh.onclick=run(async()=>{await load();page(dash)});out.onclick=()=>{sessionStorage.removeItem("x105");location.reload()};
 csv.onclick=()=>{const rows=all.map(m=>({Submitted:m.created,...m.answers,...m.review})),keys=[...new Set(rows.flatMap(Object.keys))];
 const cell=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replaceAll('"','""')+'"'};
 const text=[keys,...rows.map(r=>keys.map(k=>r[k]))].map(r=>r.map(cell).join(",")).join("\r\n");
 el("a",{href:URL.createObjectURL(new Blob(["\ufeff"+text],{type:"text/csv"})),download:"x105-members.csv"}).click()};
+if(sessionStorage.x105){pass=sessionStorage.x105;run(async()=>{await load();page(dash)})()}
 </script>

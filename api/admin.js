@@ -17,6 +17,10 @@ export default async function handler(req, res) {
       await sql`UPDATE members SET review = ${JSON.stringify(review)} WHERE id = ${id}`;
       return res.json({ ok: true });
     }
+    if (req.method === "DELETE") {
+      await sql`DELETE FROM members WHERE id = ${req.query.id}`;
+      return res.json({ ok: true });
+    }
     if (req.query.id) return res.json((await sql`SELECT * FROM members WHERE id = ${req.query.id}`)[0]);
     res.json(await sql`SELECT id, created, answers, review FROM members ORDER BY id DESC`);
   } catch (e) {
