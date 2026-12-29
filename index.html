@@ -1,0 +1,180 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PROJECT X 105 Member Form</title>
+<meta name="claude:search" content="The PROJECT X 105 individual member information and commitment form, with an animated intro. A member answers questions on background, skills, team interests, devices and commitment, then sends the answers through WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--fg:#122b4c;--line:#c5cedd;--ac:#122b4c;--on:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1a33;--card:#122b4c;--fg:#eef2fa;--line:#3a5478;--ac:#2fbfce;--on:#0b1a33;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1a33;--card:#122b4c;--fg:#eef2fa;--line:#3a5478;--ac:#2fbfce;--on:#0b1a33;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 Manrope,system-ui,sans-serif}
+main{max-width:36rem;margin:auto;padding:1rem}h1{margin:.5rem 0 0;font-weight:800}header p{border-bottom:3px solid #df41ed;padding-bottom:1rem}
+fieldset{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 1rem;padding:1rem}legend{font-weight:800}
+.q{margin-bottom:1rem}.q>b{display:block;font-weight:600;margin-bottom:.3rem}
+input:not([type=checkbox],[type=radio]),textarea{display:block;width:100%;padding:.7rem;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px}
+label{display:block;padding:.25rem 0}label input{margin-right:.5rem}
+button,.btn{display:block;width:100%;padding:.9rem;margin-top:.6rem;font:800 16px Manrope,system-ui,sans-serif;text-align:center;text-decoration:none;border:0;border-radius:8px;background:var(--ac);color:var(--on)}
+#intro{position:fixed;inset:0;z-index:9;background:#0b1a33;transition:opacity .6s}#intro canvas{width:100%;height:100%}
+#intro button{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:auto;padding:.5rem 1rem;background:none;border:1px solid #fff8;color:#fff}
+body{background:linear-gradient(#0b1a33 0 17rem,var(--bg) 17rem) no-repeat var(--bg)}
+header{color:#fff;padding:1rem .25rem}header h1{font-size:2rem;letter-spacing:.06em;margin:0}header b{color:#2fbfce;font-weight:600}header p{border:0;padding:0;color:#c9d4ea;font-size:.92rem}
+#top{color:#c9d4ea;margin-bottom:.8rem;font-size:.85rem;font-weight:600}#dots{display:flex;gap:6px;margin-bottom:.5rem}#dots i{flex:1;height:6px;border-radius:9px;background:#ffffff2e}#dots i.on{background:#2fbfce}
+#bar{display:none}
+fieldset{border:0;border-radius:18px;background:var(--card);box-shadow:0 14px 40px #0b1a3333;padding:1.4rem 1.1rem}
+legend{float:left;width:100%;font-size:1.25rem;font-weight:800;padding-bottom:.8rem;margin-bottom:1.2rem;border-bottom:1px solid var(--line)}legend+*{clear:both}
+.q{margin-bottom:1.4rem}.q>b{font-size:.95rem}
+input:not([type=checkbox],[type=radio]),textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.85rem}
+input:focus,textarea:focus{outline:2px solid #2fbfce;background:var(--card)}
+label{display:flex;gap:.6rem;align-items:center;border:1px solid var(--line);border-radius:10px;padding:.8rem;margin-bottom:.5rem}label input{margin:0;width:18px;height:18px;flex:none;accent-color:#147f9c}
+label:has(:checked){border-color:#2fbfce;background:#2fbfce1f;font-weight:600}
+#nav{display:flex;gap:.6rem}#nav button{margin:0}#back{background:var(--card);color:var(--fg);border:1px solid var(--line);flex:0 0 34%}
+button,.btn{border-radius:10px}#done{margin-top:.8rem}
+[hidden]{display:none!important}
+</style>
+<div id="intro"><canvas role="img" aria-label="Project X 105"></canvas><button type="button">Skip</button></div>
+<main><header><h1>PROJECT X 105</h1><b>Individual Member Information &amp; Commitment Form</b>
+<p>Please answer honestly. If a question does not apply to you, write “N/A”. Being a beginner is not a disadvantage.</p></header>
+<div id="bar" role="progressbar" aria-label="Form progress"><i></i></div><div id="top"><div id="dots"></div><span id="stepno" aria-live="polite"></span></div><form id="f" novalidate></form><div id="done" aria-live="polite"></div></main>
+<script>
+(()=>{const intro=document.getElementById('intro');
+const cv=document.querySelector('canvas'),c=cv.getContext('2d'),TEXT='PROJECT X 105';
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,F,slot,dots=[],start,made;
+const rand=(a,b)=>a+Math.random()*(b-a),clamp=v=>Math.min(Math.max(v,0),1),ease=v=>1-Math.pow(1-clamp(v),3);
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);F=Math.min(W*.085,80);slot=F*.82}
+const X=i=>W/2+(i-(TEXT.length-1)/2)*slot;
+function play(){size();dots=[];made=false;start=performance.now()-(still?20000:0)}
+function frame(now){
+  const t=(now-start)/1000*1.5,B=3,e=t-B;
+  c.clearRect(0,0,W,H);c.save();
+  if(e>0&&e<.5&&!still){const a=3*(1-e/.5);c.translate(Math.sin(e*55)*a*.4,Math.cos(e*48)*a)}
+  const len=H*.42;
+  [...TEXT].forEach((ch,i)=>{
+    if(ch===' ')return;
+    const k=clamp((t-i*.09)/1.8),m=k*k*(3-2*k),y=-len+(H/2+len/2)*m,fade=1-clamp(e/.7);
+    if(k&&fade){const h=len*(1-clamp(e/.7)*.9),top=e>0?H/2-h/2:y,g=c.createLinearGradient(0,top,0,top+h);
+      g.addColorStop(0,'#2FBFCE00');g.addColorStop(.6,'#DF41ED');g.addColorStop(1,'#fff');
+      c.globalAlpha=fade;c.fillStyle=g;c.fillRect(X(i)-F*.04,top,F*.08,h)}
+  });
+  if(e>0){
+    if(!made){made=true;if(!still)for(let i=0;i<220;i++){const a=rand(0,6.283),v=rand(.4,5);dots.push({x:X(rand(0,TEXT.length-1)),y:H/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.7,s:rand(.6,2),col:i%2?'#DF41ED':'#2FBFCE'})}}
+    const glow=1-clamp(e/1.8),r=Math.max(W,H)*(.15+ease(e/1.4)*.5),g=c.createRadialGradient(W/2,H/2,0,W/2,H/2,r);
+    g.addColorStop(0,'#ffffff');g.addColorStop(.25,'#DF41ED88');g.addColorStop(1,'#2FBFCE00');
+    c.globalAlpha=glow*.6*clamp(e/.12);c.fillStyle=g;c.fillRect(0,0,W,H);
+    const w=ease(e/1.2)*W;c.globalAlpha=glow;c.fillStyle='#fff';c.fillRect(W/2-w/2,H/2,w,1);
+    for(const d of dots){d.x+=d.vx;d.y+=d.vy;d.vx*=.965;d.vy*=.965;c.globalAlpha=1-clamp(e/2.2);c.fillStyle=d.col;c.fillRect(d.x,d.y,d.s,d.s)}
+    const q=ease((e-.15)/1.3);
+    c.globalAlpha=q;c.fillStyle='#fff';c.font=`600 ${F}px Manrope,system-ui,sans-serif`;c.textAlign='center';c.textBaseline='middle';
+    c.shadowColor='#2FBFCE';c.shadowBlur=30*(1-q)+6;
+    [...TEXT].forEach((ch,i)=>c.fillText(ch,W/2+(X(i)-W/2)*(1.18-.18*q),H/2));
+    c.shadowBlur=0;
+    const u=ease((e-1.2)/1.2)*slot*11;c.globalAlpha=1;c.fillStyle='#2FBFCE';c.fillRect(W/2-u/2,H/2+F*.85,u,1.5);
+  }
+  c.restore();
+  if(intro.isConnected)requestAnimationFrame(frame);
+}
+onresize=size;
+play();requestAnimationFrame(frame);
+
+const end=()=>{intro.style.opacity=0;setTimeout(()=>intro.remove(),600)};
+intro.querySelector('button').onclick=end;setTimeout(end,still?900:5200)})();
+</script>
+<script>
+let h="",n=0,sec=s=>h+=(n?"</fieldset>":"")+`<fieldset><legend>${s}</legend>`;
+const q=(l,body)=>h+=`<div class="q"><b>${++n}. ${l}</b>${body}</div>`;
+const T=(l,opt,type="text")=>q(l+(opt?" (optional)":""),`<input type="${type}" name="${n+1}. ${l}" ${opt?"":"required"}>`);
+const A=l=>q(l,`<textarea rows="3" name="${n+1}. ${l}" required></textarea>`);
+const C=(l,o,multi,extra)=>q(l,`<div ${multi?"data-multi":""}>`+o.split("|").map(v=>`<label><input type="${multi?"checkbox":"radio"}" name="${n+1}. ${l}" value="${v}" ${multi?"":"required"}>${v}</label>`).join("")+"</div>"+(extra?`<input name="${n+1}. ${extra}" placeholder="${extra}">`:""));
+sec("A. Personal Information");T("Full name");T("Preferred name / nickname");T("WhatsApp phone number",0,"tel");T("University / institution");T("Faculty");T("Department / course");T("Current level");T("Student ID",1);T("Email address",1,"email");
+sec("B. Skills & Experience");A("What skills do you currently have?");A("Which tools, software or programming languages can you use?");C("How would you describe your current experience?","Beginner|Basic|Intermediate|Advanced");A("Briefly describe something you have created, built or worked on.");T("Portfolio, GitHub, Behance or sample work link",1);A("What skill(s) would you most like to learn or improve?");
+sec("C. Interest & Preferred Team");C("Select your preferred area(s). You may select more than one.","Game development / programming|Web development / backend systems|UI/UX design|Graphics, illustration, 2D/3D art or animation|Cybersecurity / defensive security / quality assurance|Game testing, research and feedback|Storytelling, missions, writing and world-building|Project management / team coordination|Marketing, branding, content and community|Business development, partnerships and finance|Documentation, research and administration|I am open to learning and being assigned where needed",1);A("Your first-choice area and why?");T("Your second-choice area",1);C("Are you willing to work outside your preferred area when necessary?","Yes|No|Maybe",0,"If maybe, explain");
+sec("D. Devices, Internet & Availability");C("What device(s) can you currently use for project work?","Android phone|iPhone|Tablet|Laptop|Desktop PC",1);T("Computer basic specifications, if known",1);C("Do you have reliable internet access?","Yes|Sometimes|No");C("How many hours can you reasonably contribute each week?","1–3 hours|4–6 hours|7–10 hours|10+ hours");C("When are you usually available?","Weekdays|Weekends|Evenings|Flexible",1,"If flexible, specify");C("Can you attend online or physical team meetings when scheduled?","Yes|No|Sometimes");
+sec("E. Teamwork & Commitment");A("Have you worked in a team or on a group project before? Describe briefly.");A("What do you think makes a good and reliable team member?");A("If assigned a task and you cannot complete it on time, what will you do?");C("Are you willing to learn, receive feedback and improve your work?","Yes|No|I would like to discuss this");A("What do you hope to contribute to PROJECT X 105?");A("What do you hope to gain from being part of the project?");
+sec("G. Member Declaration");
+h+=`<p>I confirm that the information I have provided is accurate to the best of my knowledge. I understand that team placement and responsibilities will be based on demonstrated ability, interest, availability, conduct and project needs. I understand that completing this form does not automatically guarantee a leadership position or final team placement. I agree to communicate honestly, respect other members, protect project information and follow agreed team guidelines.</p><label><input type="checkbox" required>I agree</label>
+<div class="q"><b>Member’s full name (typed confirmation)</b><input name="Typed confirmation" required></div><div class="q"><b>Date submitted</b><input type="date" name="Date submitted" required></div></fieldset><button>Submit form</button>`;
+f.innerHTML=h;
+const K="x105",prog=()=>{const all={},got=new Set();for(const e of f.elements)if(e.required||e.closest("[data-multi]")){const k=e.name||"agree";all[k]=1;if(/radio|checkbox/.test(e.type)?e.checked:e.value)got.add(k)}bar.firstChild.style.width=got.size/Object.keys(all).length*100+"%"};
+try{for(const[k,v]of JSON.parse(localStorage.getItem(K))||[])for(const e of f.elements)if(e.name===k){if(/radio|checkbox/.test(e.type))e.checked||=e.value===v;else e.value=v}}catch{}
+prog();
+f.oninput=()=>{prog();done.textContent="";try{localStorage.setItem(K,JSON.stringify([...new FormData(f)]))}catch{}};
+f.onsubmit=e=>{e.preventDefault();
+for(const g of f.querySelectorAll("[data-multi]"))if(!g.querySelector(":checked")){done.textContent="Please choose at least one option for: "+g.parentNode.querySelector("b").textContent;g.scrollIntoView({block:"center"});g.querySelector("input").focus();return}
+const m={};for(const[k,v]of new FormData(f))if(v)m[k]=m[k]?m[k]+", "+v:v;
+const btn=f.querySelector("#nav button:last-child");btn.disabled=true;done.textContent="Sending…";
+fetch("/api/submit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({answers:m,photo})}).then(async r=>{const d=await r.json();if(!r.ok)throw Error(d.error);
+try{localStorage.removeItem(K)}catch{}f.hidden=true;document.getElementById("top").hidden=true;done.textContent="✅ Thank you. Your form has been submitted.";done.scrollIntoView({block:"center"})})
+.catch(x=>{btn.disabled=false;done.textContent=x instanceof TypeError||x instanceof SyntaxError?"Could not send. Check your internet and try again.":x.message})};
+</script>
+<script>
+const steps=[...f.querySelectorAll("fieldset")],send=f.lastElementChild,prep=f.onsubmit,draft=f.oninput;
+const nav=document.createElement("div");nav.id="nav";nav.innerHTML='<button type="button" id="back">Back</button><button type="button" id="next">Next</button>';f.append(nav);nav.append(send);
+let at=0;
+const show=(i,move)=>{at=i;document.body.classList.toggle('inner',i>0);steps.forEach((x,j)=>x.hidden=j!==i);const last=i===steps.length-1;back.hidden=!i;next.hidden=last;send.hidden=!last;done.textContent="";
+dots.innerHTML=steps.map((x,j)=>`<i class="${j<=i?"on":""}"></i>`).join("");stepno.textContent=`Page ${i+1} of ${steps.length}`;if(move)top_.scrollIntoView()};
+const top_=document.getElementById("top");
+const valid=i=>{const x=steps[i];for(const e of x.querySelectorAll("input,textarea"))if(!e.checkValidity()){show(i);e.reportValidity();return false}
+for(const g of x.querySelectorAll("[data-multi]"))if(!g.querySelector(":checked")){show(i);done.textContent="Please choose at least one option for: "+g.parentNode.querySelector("b").textContent;g.scrollIntoView({block:"center"});return false}return true};
+back.onclick=()=>show(at-1,1);next.onclick=()=>{if(valid(at))show(at+1,1)};
+f.onsubmit=e=>{e.preventDefault();if(at<steps.length-1)return next.onclick();if(steps.every((x,i)=>valid(i)))prep(e)};
+show(0);
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{background:radial-gradient(60rem 22rem at 50% -4rem,#1d4f7a,transparent 70%),linear-gradient(#081428 0 19rem,var(--bg) 19rem) no-repeat var(--bg)}
+header{text-align:center;padding-top:1.4rem}header h1,legend,#mark{font-family:Sora,Manrope,sans-serif}
+header h1{font-size:clamp(1.7rem,8vw,2.4rem)}header b{display:block;margin-top:.4rem;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+#mark{width:64px;height:64px;margin:0 auto .9rem;display:grid;place-items:center;border-radius:18px;font-weight:800;color:#081428;background:linear-gradient(135deg,#7ce7f0,#2fbfce);box-shadow:0 0 0 6px #2fbfce26,0 12px 30px #0006}
+#dots i{height:4px;transition:background .4s}
+fieldset{border-radius:22px;border:1px solid var(--line);animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+legend{display:flex;align-items:center;gap:.75rem;border:0;padding:0;margin-bottom:.4rem;font-size:1.15rem}
+legend svg{width:44px;height:44px;flex:none;padding:10px;border-radius:12px;background:#0b1a33;color:#2fbfce;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sub{clear:both;margin:0 0 1.4rem;padding-bottom:1rem;border-bottom:1px solid var(--line);font-size:.9rem;opacity:.75}
+.q>b{margin-bottom:.5rem}
+input:not([type=checkbox],[type=radio]),textarea{min-height:3.1rem;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:0;border-color:#2fbfce;box-shadow:0 0 0 4px #2fbfce33}
+label{transition:background .2s,border-color .2s,transform .1s}label:active{transform:scale(.98)}
+.short{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.short label{margin:0}.short+input{margin-top:.5rem}
+#nav{position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:4;padding:.75rem 0;background:linear-gradient(transparent,var(--bg) 35%)}
+button,.btn{font-family:Sora,Manrope,sans-serif;background:linear-gradient(135deg,#123a63,#0f6f86);box-shadow:0 10px 24px #0f6f8655}
+#back{background:var(--card);box-shadow:none}
+footer{text-align:center;font-size:.75rem;letter-spacing:.14em;opacity:.65;padding:1rem}
+@media(prefers-reduced-motion:reduce){fieldset{animation:none}}
+</style>
+<script>
+document.querySelector("header").insertAdjacentHTML("afterbegin",'<div id="mark" aria-hidden="true">X105</div>');
+document.querySelector("main").insertAdjacentHTML("beforeend","<footer>BUILDING MORE THAN A GAME</footer>");
+[["Tell us who you are and where you study.",'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>'],
+["Share what you can do today and what you want to learn.",'<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>'],
+["Choose where you would like to contribute.",'<circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4z"/>'],
+["Let us know your tools and your time.",'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'],
+["How you work with others.",'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2"/><path d="M3 20c1-6 11-6 12 0M16 15c3 0 5 2 5 5"/>'],
+["Read, confirm and send your form.",'<path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6zM8.5 12l2.5 2.5 4.5-5"/>']].forEach(([t,d],i)=>{const l=steps[i].querySelector("legend");l.textContent=l.textContent.replace(/^[A-G]\. /,"");l.insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`);l.insertAdjacentHTML("afterend",`<p class="sub">${t}</p>`)});
+for(const o of f.querySelectorAll(".q>div"))if([...o.children].every(l=>l.textContent.length<16))o.className="short";
+</script>
+<style>
+:root{--glass:#ffffff94;--edge:#ffffffd9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--glass:#17305680;--edge:#ffffff33}}
+:root[data-theme=dark]{--glass:#17305680;--edge:#ffffff33}
+body{background:var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 8%,#2fbfce55,transparent 45%),radial-gradient(circle at 95% 18%,#8b3fd1aa,transparent 40%),radial-gradient(circle at 5% 70%,#2fbfce99,transparent 42%),radial-gradient(circle at 90% 92%,#df41ed66,transparent 40%)}
+header{background:#0b1a33d9;border:1px solid #ffffff33;border-radius:26px;margin-bottom:1rem}
+#top{color:var(--fg)}#dots i{background:var(--line)}
+fieldset,#nav{background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 0 var(--edge),0 14px 40px #0b1a3326}
+input:not([type=checkbox],[type=radio]),textarea,label,#back{background:var(--glass);border-color:var(--line)}
+label:has(:checked){background:#2fbfce3d}
+#nav{padding:.5rem;border-radius:20px;bottom:calc(env(safe-area-inset-bottom,0px) + .5rem)}
+button,.btn{border-radius:14px;border:1px solid #ffffff40}
+@media(prefers-reduced-transparency:reduce){fieldset,#nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style>
+<style>.inner header{padding:.9rem}.inner header h1{font-size:1.25rem}.inner #mark,.inner header b,.inner header p{display:none}</style>
+<style>button,.btn{color:#fff}#back{color:var(--fg)}</style>
+<script>
+let photo="";
+steps[0].querySelector(".q").insertAdjacentHTML("beforebegin",'<div class="q"><b>Your photo</b><img id="pv" alt="Your photo preview" hidden style="width:9rem;height:11rem;object-fit:cover;border-radius:16px;margin:0 auto .6rem;display:block"><input type="file" id="pic" accept="image/*" required></div>');
+pic.onchange=async()=>{photo="";pv.hidden=true;const file=pic.files[0];if(!file)return;
+try{const im=await createImageBitmap(file),k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+photo=c.toDataURL("image/jpeg",.8);pv.src=photo;pv.hidden=false;done.textContent=""}catch{pic.value="";done.textContent="That picture could not be read. Please choose a JPG or PNG."}};
+</script>

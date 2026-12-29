@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>X105 Admin</title>
+<style>
+body{margin:0;background:#0b1a33;color:#eef2fa;font:16px/1.45 system-ui,sans-serif}main{max-width:40rem;margin:auto;padding:1rem}
+input,select,textarea,button{width:100%;box-sizing:border-box;font:inherit;padding:.75rem;margin:.3rem 0;border-radius:12px;border:1px solid #ffffff40;background:#ffffff14;color:inherit}
+option{color:#000}button{background:#0f6f86;font-weight:700}
+.card{display:block;text-align:left;background:#ffffff14;backdrop-filter:blur(20px)}
+img{display:block;max-width:12rem;border-radius:16px}dt{font-weight:700;margin-top:.8rem}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<main><h1>PROJECT X 105 Admin</h1>
+<form id="login"><input id="pw" type="password" placeholder="Admin password" required><button>Log in</button></form>
+<p id="msg"></p>
+<div id="home" hidden><input id="search" placeholder="Search name, school, skill"><button id="csv">Download CSV</button><p id="count"></p><div id="list"></div></div>
+<div id="view" hidden></div></main>
+<script>
+let all=[],pass="";
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const name=m=>m.answers["1. Full name"]||"Member "+m.id;
+async function api(q="",body){const r=await fetch("/api/admin"+q,{method:body?"POST":"GET",headers:{"x-admin-password":pass,"content-type":"application/json"},body:body&&JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error);return d}
+const run=fn=>async e=>{e?.preventDefault?.();msg.textContent="Loading…";try{await fn();msg.textContent=""}catch(x){msg.textContent=x.message}};
+function draw(){const s=search.value.toLowerCase(),m=all.filter(x=>JSON.stringify(x).toLowerCase().includes(s));count.textContent=m.length+" member(s)";
+list.replaceChildren(...m.map(x=>el("button",{className:"card",onclick:run(()=>open_(x.id))},name(x)+" · "+(x.review["Final status"]||"Pending"))))}
+async function load(){all=await api();login.hidden=view.hidden=true;home.hidden=false;draw()}
+async function open_(id){const m=await api("?id="+id),dl=el("dl");for(const[k,v]of Object.entries(m.answers))dl.append(el("dt",{},k),el("dd",{},v));
+const f=el("form");const fields={"Proposed team / department":0,"Practical task assigned":0,"Submission deadline":"date","Link / location of submitted work":0,"Reviewer’s comments":0,"Placement decision":["Pending","Approved","Further assessment","Not placed at this time"],"Final status":["Pending","Active member","Further review","Declined / withdrawn"]};
+for(const[k,t]of Object.entries(fields)){const i=Array.isArray(t)?el("select",{},...t.map(o=>el("option",{},o))):el("input",{type:t||"text"});i.name=k;if(m.review[k])i.value=m.review[k];f.append(el("label",{},k,i))}
+f.append(el("button",{},"Save review"));f.onsubmit=run(async()=>{await api("",{id,review:Object.fromEntries(new FormData(f))});await load()});
+view.replaceChildren(el("button",{onclick:run(load)},"← Back"),el("h2",{},name(m)),el("img",{src:m.photo,alt:"Member photo"}),dl,el("h3",{},"Coordinator review"),f);home.hidden=true;view.hidden=false;scrollTo(0,0)}
+login.onsubmit=run(async()=>{pass=pw.value;await load()});search.oninput=draw;
+csv.onclick=()=>{const rows=all.map(m=>({Submitted:m.created,...m.answers,...m.review})),keys=[...new Set(rows.flatMap(Object.keys))];
+const cell=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replaceAll('"','""')+'"'};
+const text=[keys,...rows.map(r=>keys.map(k=>r[k]))].map(r=>r.map(cell).join(",")).join("\r\n");
+el("a",{href:URL.createObjectURL(new Blob(["\ufeff"+text],{type:"text/csv"})),download:"x105-members.csv"}).click()};
+</script>
