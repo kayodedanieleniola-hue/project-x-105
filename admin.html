@@ -2,16 +2,24 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>X105 Admin</title>
 <style>
-body{margin:0;background:#0b1a33;color:#eef2fa;font:16px/1.45 system-ui,sans-serif}main{max-width:40rem;margin:auto;padding:1rem}
-input,select,textarea,button{width:100%;box-sizing:border-box;font:inherit;padding:.75rem;margin:.3rem 0;border-radius:12px;border:1px solid #ffffff40;background:#ffffff14;color:inherit}
-option{color:#000}button{background:#0f6f86;font-weight:700}
-.card{display:block;text-align:left;background:#ffffff14;backdrop-filter:blur(20px)}
-img{display:block;max-width:12rem;border-radius:16px}dt{font-weight:700;margin-top:.8rem}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+body{margin:0;min-height:100vh;color:#eef2fa;font:16px/1.45 system-ui,sans-serif;background:radial-gradient(circle at 0 10%,#2fbfce55,transparent 40%),radial-gradient(circle at 100% 30%,#8b3fd166,transparent 45%),#081428 fixed}
+main{max-width:44rem;margin:auto;padding:1rem}h1{text-align:center;font-size:1.3rem;letter-spacing:.08em;margin:1rem 0}[hidden]{display:none!important}
+input,select,textarea,button{width:100%;box-sizing:border-box;font:inherit;padding:.8rem;margin:.3rem 0;border-radius:14px;border:1px solid #ffffff30;background:#ffffff12;color:inherit}
+option{color:#000}button{background:linear-gradient(135deg,#176a92,#0f8a94);font-weight:700}
+#login,#view>form,dl{background:#ffffff14;border:1px solid #ffffff30;border-radius:22px;padding:1.1rem;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+#login{margin-top:3rem}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:.6rem}#stats div{text-align:center;padding:.8rem .2rem;border-radius:18px;background:#ffffff14;border:1px solid #ffffff30;font-size:.8rem}#stats b{display:block;font-size:1.7rem;color:#7ce7f0}
+.card{display:flex;align-items:center;gap:.8rem;text-align:left;background:#ffffff14}
+.av{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#2fbfce;color:#081428}
+.who{flex:1;min-width:0;overflow-wrap:anywhere}.who small{display:block;font-weight:400;opacity:.7}.pill{font-size:.72rem;padding:.2rem .6rem;border-radius:99px;background:#ffffff26}
+img{display:block;width:9rem;height:11rem;object-fit:cover;margin:0 auto;border-radius:22px;border:3px solid #2fbfce}#view h2{text-align:center}
+dt{font-size:.82rem;color:#7ce7f0;margin-top:1rem}dt:first-child{margin:0}dd{margin:.2rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+label{display:block;font-size:.9rem}
 </style>
 <main><h1>PROJECT X 105 Admin</h1>
 <form id="login"><input id="pw" type="password" placeholder="Admin password" required><button>Log in</button></form>
 <p id="msg"></p>
-<div id="home" hidden><input id="search" placeholder="Search name, school, skill"><button id="csv">Download CSV</button><p id="count"></p><div id="list"></div></div>
+<div id="home" hidden><input id="search" placeholder="Search name, school, skill"><button id="csv">Download CSV</button><div id="stats"></div><p id="count"></p><div id="list"></div></div>
 <div id="view" hidden></div></main>
 <script>
 let all=[],pass="";
@@ -20,7 +28,9 @@ const name=m=>m.answers["1. Full name"]||"Member "+m.id;
 async function api(q="",body){const r=await fetch("/api/admin"+q,{method:body?"POST":"GET",headers:{"x-admin-password":pass,"content-type":"application/json"},body:body&&JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error);return d}
 const run=fn=>async e=>{e?.preventDefault?.();msg.textContent="Loading…";try{await fn();msg.textContent=""}catch(x){msg.textContent=x.message}};
 function draw(){const s=search.value.toLowerCase(),m=all.filter(x=>JSON.stringify(x).toLowerCase().includes(s));count.textContent=m.length+" member(s)";
-list.replaceChildren(...m.map(x=>el("button",{className:"card",onclick:run(()=>open_(x.id))},name(x)+" · "+(x.review["Final status"]||"Pending"))))}
+const st=x=>x.review["Final status"]||"Pending";
+stats.replaceChildren(...[["Total",all.length],["Active",all.filter(x=>st(x)==="Active member").length],["Pending",all.filter(x=>st(x)==="Pending").length]].map(([k,v])=>el("div",{},el("b",{},String(v)),k)));
+list.replaceChildren(...m.map(x=>el("button",{className:"card",onclick:run(()=>open_(x.id))},el("span",{className:"av"},name(x).trim().charAt(0).toUpperCase()),el("span",{className:"who"},name(x),el("small",{},x.answers["6. Department / course"]||"")),el("span",{className:"pill"},st(x)))))}
 async function load(){all=await api();login.hidden=view.hidden=true;home.hidden=false;draw()}
 async function open_(id){const m=await api("?id="+id),dl=el("dl");for(const[k,v]of Object.entries(m.answers))dl.append(el("dt",{},k),el("dd",{},v));
 const f=el("form");const fields={"Proposed team / department":0,"Practical task assigned":0,"Submission deadline":"date","Link / location of submitted work":0,"Reviewer’s comments":0,"Placement decision":["Pending","Approved","Further assessment","Not placed at this time"],"Final status":["Pending","Active member","Further review","Declined / withdrawn"]};
